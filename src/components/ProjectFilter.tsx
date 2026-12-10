@@ -1,43 +1,53 @@
 import { useState } from "react";
 import type { Project } from "../data/projects";
+import type { Lang } from "../data/i18n";
 
 interface Props {
   projects: Project[];
+  lang: Lang;
+  labels: {
+    allLabel: string;
+    aiLabel: string;
+    devLabel: string;
+    viewGithub: string;
+  };
 }
 
-const CATEGORIES = ["Todos", "IA & Automatización", "Full-Stack & App"] as const;
+export default function ProjectFilter({ projects, lang, labels }: Props) {
+  const [selectedCategory, setSelectedCategory] = useState<"all" | "ai" | "dev">("all");
 
-export default function ProjectFilter({ projects }: Props) {
-  const [selectedCategory, setSelectedCategory] = useState<string>("Todos");
+  const categories = [
+    { key: "all" as const, label: labels.allLabel },
+    { key: "ai" as const, label: labels.aiLabel },
+    { key: "dev" as const, label: labels.devLabel },
+  ];
 
   const filteredProjects =
-    selectedCategory === "Todos"
+    selectedCategory === "all"
       ? projects
-      : projects.filter((p) => p.categoria === selectedCategory);
+      : projects.filter((p) => p.categoryKey === selectedCategory);
 
   return (
     <div>
-      {/* Botones de filtro */}
       <div className="mt-6 flex flex-wrap gap-2">
-        {CATEGORIES.map((category) => {
-          const isActive = selectedCategory === category;
+        {categories.map((cat) => {
+          const isActive = selectedCategory === cat.key;
           return (
             <button
-              key={category}
-              onClick={() => setSelectedCategory(category)}
+              key={cat.key}
+              onClick={() => setSelectedCategory(cat.key)}
               className={`rounded-full px-4 py-1.5 text-xs font-medium transition cursor-pointer ${
                 isActive
                   ? "bg-emerald-500 text-zinc-950 font-semibold"
                   : "border border-zinc-700 bg-zinc-900/60 text-zinc-300 hover:border-zinc-500"
               }`}
             >
-              {category}
+              {cat.label}
             </button>
           );
         })}
       </div>
 
-      {/* Grid de tarjetas filtradas */}
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         {filteredProjects.map((proyecto) => (
           <article
@@ -46,13 +56,13 @@ export default function ProjectFilter({ projects }: Props) {
           >
             <div>
               <span className="text-xs font-mono font-medium text-emerald-400">
-                {proyecto.categoria}
+                {proyecto.categoria[lang]}
               </span>
               <h3 className="mt-2 text-lg font-semibold text-white">
-                {proyecto.titulo}
+                {proyecto.titulo[lang]}
               </h3>
               <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
-                {proyecto.descripcion}
+                {proyecto.descripcion[lang]}
               </p>
             </div>
 
@@ -73,7 +83,7 @@ export default function ProjectFilter({ projects }: Props) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center text-sm font-medium text-emerald-400 hover:text-emerald-300"
               >
-                Ver en GitHub →
+                {labels.viewGithub}
               </a>
             </div>
           </article>

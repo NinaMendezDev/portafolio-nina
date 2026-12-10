@@ -1,37 +1,42 @@
 ---
 import '../styles/global.css';
+import { ui, type Lang } from '../data/i18n';
 
 interface Props {
-  title: string;
-  description?: string;
+  lang: Lang;
 }
 
-const {
-  title,
-  description = "Portafolio de Nina Méndez: desarrollo Full-Stack y multiplataforma, automatizaciones con n8n e Inteligencia Artificial."
-} = Astro.props;
+const { lang } = Astro.props;
+const t = ui[lang];
 ---
 
-<html lang="es" class="scroll-smooth">
+<html lang={lang} class="scroll-smooth">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
-    <title>{title}</title>
+    <meta name="description" content={t.metaDesc} />
+    <title>{t.metaTitle}</title>
   </head>
   <body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 
     <!-- Barra de navegación -->
     <header class="sticky top-0 z-50 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md">
       <nav class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <a href="#" class="font-mono text-lg font-bold tracking-tight text-white">
+        <a href={lang === 'es' ? '/' : '/en/'} class="font-mono text-lg font-bold tracking-tight text-white">
           <span class="text-emerald-400">&gt;_</span> NinaMendezDev
         </a>
-        <div class="flex items-center gap-5 text-sm text-zinc-400">
-          <a href="#sobre-mi" class="hover:text-white transition">Sobre mí</a>
-          <a href="#proyectos" class="hover:text-white transition">Proyectos</a>
-          <a href="#stack" class="hover:text-white transition">Stack</a>
-          <a href="#contacto" class="hover:text-white transition">Contacto</a>
+        <div class="flex items-center gap-4 sm:gap-6 text-sm text-zinc-400">
+          <a href="#sobre-mi" class="hover:text-white transition hidden sm:inline">{t.nav.about}</a>
+          <a href="#proyectos" class="hover:text-white transition">{t.nav.projects}</a>
+          <a href="#stack" class="hover:text-white transition hidden sm:inline">{t.nav.stack}</a>
+          <a href="#contacto" class="hover:text-white transition">{t.nav.contact}</a>
+          <a
+            href={t.nav.switchHref}
+            class="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-300 hover:bg-emerald-500 hover:text-zinc-950 transition"
+            title="Cambiar idioma / Switch language"
+          >
+            🌐 {t.nav.switchLabel}
+          </a>
         </div>
       </nav>
     </header>
@@ -43,7 +48,7 @@ const {
 
     <!-- Footer -->
     <footer class="border-t border-zinc-800/80 py-10 text-center text-sm text-zinc-500">
-      <p>© 2026 Nina Méndez · Construido con Astro, React & Tailwind CSS</p>
+      <p>{t.footer}</p>
     </footer>
 
   </body>

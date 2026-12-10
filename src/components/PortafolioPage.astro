@@ -1,0 +1,199 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ui, type Lang } from '../data/i18n';
+import { projects } from '../data/projects';
+import ProjectFilter from './ProjectFilter';
+import CopyEmailButton from './CopyEmailButton';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<BaseLayout lang={lang}>
+
+  <!-- Hero -->
+  <section class="py-20 md:py-28">
+    <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300 mb-6">
+      <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      {t.hero.badge}
+    </div>
+
+    <h1 class="text-4xl font-bold tracking-tight text-white sm:text-6xl leading-tight">
+      {t.hero.greeting} <span class="text-emerald-400">Nina Méndez</span>.<br />
+      {t.hero.headline}
+    </h1>
+
+    <p class="mt-6 max-w-2xl text-lg text-zinc-400 leading-relaxed">
+      <span class="text-zinc-200 font-medium">{t.hero.quote}</span><br />
+      {t.hero.subtitle}
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="#proyectos" class="rounded-xl bg-emerald-500 px-6 py-3 text-sm font-semibold text-zinc-950 hover:bg-emerald-400 transition">
+        {t.hero.ctaProjects}
+      </a>
+      <a href="https://github.com/NinaMendezDev" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-zinc-700 bg-zinc-900 px-6 py-3 text-sm font-semibold text-white hover:border-zinc-500 transition">
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/nina-mantilla-mendez-df" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-zinc-700 bg-zinc-900 px-6 py-3 text-sm font-semibold text-white hover:border-zinc-500 transition">
+        LinkedIn
+      </a>
+    </div>
+  </section>
+
+  <!-- Propuesta de Valor -->
+  <section class="py-16 border-t border-zinc-800/80">
+    <div class="flex items-center gap-3 mb-4">
+      <span class="font-mono text-sm text-emerald-400">$ ls -la ./value-proposition</span>
+      <span class="h-px flex-1 bg-zinc-800"></span>
+    </div>
+    <h2 class="text-2xl font-bold text-white sm:text-3xl">{t.value.title}</h2>
+    <p class="mt-2 text-zinc-400">{t.value.subtitle}</p>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      {t.value.items.map((item) => (
+        <div class="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 hover:border-emerald-500/40 transition">
+          <div>
+            <h3 class="text-lg font-semibold text-white">{item.area}</h3>
+            <p class="mt-3 text-sm text-zinc-400 leading-relaxed">{item.impact}</p>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-1.5">
+            {item.tech.map((tech) => (
+              <span class="rounded bg-zinc-800/90 px-2 py-0.5 text-xs font-mono text-emerald-300">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Sobre mí -->
+  <section id="sobre-mi" class="py-16 border-t border-zinc-800/80">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="font-mono text-sm text-emerald-400">$ cat about.md</span>
+      <span class="h-px flex-1 bg-zinc-800"></span>
+    </div>
+
+    <div class="grid gap-8 lg:grid-cols-5 items-start">
+      <div class="lg:col-span-3 space-y-5 text-zinc-400 leading-relaxed">
+        <h2 class="text-2xl font-bold text-white sm:text-3xl">
+          {t.about.titlePre} <span class="text-emerald-400">{t.about.titleHighlight}</span>.
+        </h2>
+
+        <p>{t.about.intro}</p>
+
+        <div class="space-y-4 pt-2">
+          {t.about.pillars.map((pillar) => (
+            <div class="rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-4">
+              <h3 class="font-semibold text-white text-sm">{pillar.title}</h3>
+              <p class="mt-1 text-sm text-zinc-400">{pillar.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <aside class="lg:col-span-2 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 font-mono text-xs">
+        <div class="flex items-center gap-2 border-b border-zinc-800 pb-3 mb-4">
+          <span class="h-2.5 w-2.5 rounded-full bg-red-500/80"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-amber-500/80"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-emerald-500/80"></span>
+          <span class="ml-2 text-zinc-500">credentials.log</span>
+        </div>
+
+        <div class="space-y-4 text-zinc-300">
+          <div>
+            <p class="text-emerald-400 mb-1">{t.about.log.locationTitle}</p>
+            <p class="text-zinc-400">{t.about.log.locationValue}</p>
+          </div>
+
+          <div>
+            <p class="text-emerald-400 mb-1">{t.about.log.eduTitle}</p>
+            <ul class="space-y-1.5 text-zinc-400">
+              {t.about.log.eduItems.map((edu) => (
+                <li>{edu}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p class="text-emerald-400 mb-1">{t.about.log.langTitle}</p>
+            <p class="text-zinc-400 leading-relaxed">{t.about.log.langValue}</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Proyectos -->
+  <section id="proyectos" class="py-16 border-t border-zinc-800/80">
+    <div class="flex items-center gap-3 mb-4">
+      <span class="font-mono text-sm text-emerald-400">$ ls -la ./projects</span>
+      <span class="h-px flex-1 bg-zinc-800"></span>
+    </div>
+    <h2 class="text-2xl font-bold text-white sm:text-3xl">{t.projectsSection.title}</h2>
+    <p class="mt-2 text-zinc-400">{t.projectsSection.subtitle}</p>
+
+    <ProjectFilter
+      client:load
+      projects={projects}
+      lang={lang}
+      labels={{
+        allLabel: t.projectsSection.allLabel,
+        aiLabel: t.projectsSection.aiLabel,
+        devLabel: t.projectsSection.devLabel,
+        viewGithub: t.projectsSection.viewGithub,
+      }}
+    />
+  </section>
+
+  <!-- Stack -->
+  <section id="stack" class="py-16 border-t border-zinc-800/80">
+    <div class="flex items-center gap-3 mb-4">
+      <span class="font-mono text-sm text-emerald-400">$ tree ./tech-stack</span>
+      <span class="h-px flex-1 bg-zinc-800"></span>
+    </div>
+    <h2 class="text-2xl font-bold text-white sm:text-3xl">{t.stack.title}</h2>
+    <div class="mt-8 grid gap-6 sm:grid-cols-3">
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-6">
+        <h3 class="font-semibold text-white mb-3">UI/UX & Web</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Figma, Astro, React, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, WordPress.</p>
+      </div>
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-6">
+        <h3 class="font-semibold text-white mb-3">Automation, IA & Backend</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">n8n, AI Agents, Vertex AI / Gemini, APIs REST, Webhooks, PHP, Docker, Git.</p>
+      </div>
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-6">
+        <h3 class="font-semibold text-white mb-3">Mobile, Data & Security</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Android Studio, Java, Kotlin, MySQL, SQLite, PostgreSQL, Odoo ERP, OT Security.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="py-16 border-t border-zinc-800/80">
+    <div class="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8 md:flex md:items-center md:justify-between gap-6">
+      <div>
+        <span class="font-mono text-xs text-emerald-400">// OPEN TO WORK</span>
+        <h2 class="mt-1 text-2xl font-bold text-white">{t.contact.title}</h2>
+        <p class="mt-2 text-zinc-400 max-w-xl">{t.contact.subtitle}</p>
+      </div>
+      <div class="mt-6 md:mt-0 flex flex-wrap gap-3 shrink-0">
+        <CopyEmailButton
+          client:load
+          email="ninamendez.dev@gmail.com"
+          copiedText={t.contact.copiedText}
+        />
+        <a href="https://www.linkedin.com/in/nina-mantilla-mendez-df" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-zinc-700 bg-zinc-950 px-5 py-3 text-sm font-semibold text-white hover:border-zinc-500 transition">
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

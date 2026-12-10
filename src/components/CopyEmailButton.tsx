@@ -2,9 +2,10 @@ import { useState } from "react";
 
 interface Props {
   email: string;
+  copiedText: string;
 }
 
-export default function CopyEmailButton({ email }: Props) {
+export default function CopyEmailButton({ email, copiedText }: Props) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -23,7 +24,7 @@ export default function CopyEmailButton({ email }: Props) {
       type="button"
       className="rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-zinc-950 hover:bg-emerald-400 transition cursor-pointer"
     >
-      {copied ? "✓ ¡Email copiado al portapapeles!" : email}
+      {copied ? copiedText : email}
     </button>
   );
 }
