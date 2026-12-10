@@ -1,94 +1,175 @@
 ---
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import { projects } from '../data/projects';
 import ProjectFilter from '../components/ProjectFilter';
 ---
 
-<html lang="es" class="scroll-smooth">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nina Méndez | Full-Stack Developer & AI Automation</title>
-  </head>
-  <body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
-    
-    <!-- Barra de navegación -->
-    <header class="sticky top-0 z-50 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md">
-      <nav class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <a href="#" class="font-mono text-lg font-bold tracking-tight text-white">
-          <span class="text-emerald-400">&gt;_</span> NinaMendezDev
-        </a>
-        <div class="flex items-center gap-6 text-sm text-zinc-400">
-          <a href="#proyectos" class="hover:text-white transition">Proyectos</a>
-          <a href="#stack" class="hover:text-white transition">Stack</a>
-          <a href="https://github.com/NinaMendezDev" target="_blank" class="rounded-lg border border-zinc-700 px-3 py-1.5 text-zinc-200 hover:border-emerald-400 hover:text-emerald-400 transition">
-            GitHub
-          </a>
-        </div>
-      </nav>
-    </header>
+<BaseLayout title="Nina Méndez | Full-Stack Developer · AI Agents & UI/UX">
 
-    <main class="mx-auto max-w-5xl px-6">
+  <!-- Hero Section -->
+  <section class="py-20 md:py-28">
+    <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300 mb-6">
+      <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      Barcelona & Remoto · Open to work (Full-Stack / AI Automation / UI-UX)
+    </div>
+
+    <h1 class="text-4xl font-bold tracking-tight text-white sm:text-6xl leading-tight">
+      Hola, soy <span class="text-emerald-400">Nina Méndez</span>.<br />
+      Diseño con estrategia, programo con precisión y automatizo con IA.
+    </h1>
+
+    <p class="mt-6 max-w-2xl text-lg text-zinc-400 leading-relaxed">
+      <span class="text-zinc-200 font-medium">«Si un proceso se repite, lo automatizo. Si una idea necesita forma, la diseño y la programo.»</span><br />
+      Desarrolladora Full-Stack y Multiplataforma (DAM / DAW) en Barcelona. Uno diseño visual que convierte, código sólido y agentes de IA que trabajan 24/7.
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="#proyectos" class="rounded-xl bg-emerald-500 px-6 py-3 text-sm font-semibold text-zinc-950 hover:bg-emerald-400 transition">
+        Explorar proyectos
+      </a>
+      <a href="https://github.com/NinaMendezDev" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-zinc-700 bg-zinc-900 px-6 py-3 text-sm font-semibold text-white hover:border-zinc-500 transition">
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/nina-mantilla-mendez-df" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-zinc-700 bg-zinc-900 px-6 py-3 text-sm font-semibold text-white hover:border-zinc-500 transition">
+        LinkedIn
+      </a>
+    </div>
+  </section>
+
+  <!-- Sobre mí (Estilo Terminal + Propuesta de Valor) -->
+  <section id="sobre-mi" class="py-16 border-t border-zinc-800/80">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="font-mono text-sm text-emerald-400">$ cat about.md</span>
+      <span class="h-px flex-1 bg-zinc-800"></span>
+    </div>
+
+    <div class="grid gap-8 lg:grid-cols-5 items-start">
       
-      <!-- Hero Section -->
-      <section class="py-20 md:py-28">
-        <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300 mb-6">
-          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          Disponible para proyectos y oportunidades Full-Stack / IA
-        </div>
+      <!-- Columna izquierda: Historia y 3 pilares -->
+      <div class="lg:col-span-3 space-y-5 text-zinc-400 leading-relaxed">
+        <h2 class="text-2xl font-bold text-white sm:text-3xl">
+          Tres perfiles en uno: <span class="text-emerald-400">diseño, código e inteligencia artificial</span>.
+        </h2>
         
-        <h1 class="text-4xl font-bold tracking-tight text-white sm:text-6xl leading-tight">
-          Hola, soy <span class="text-emerald-400">Nina Méndez</span>.<br />
-          Desarrollo software y automatizaciones con IA.
-        </h1>
-        
-        <p class="mt-6 max-w-2xl text-lg text-zinc-400 leading-relaxed">
-          Desarrolladora Full-Stack y Multiplataforma (DAM / DAW) especializada en crear aplicaciones web modernas y flujos inteligentes con n8n, APIs e Inteligencia Artificial que escalan procesos reales.
+        <p>
+          Tengo 28 años, vivo en <strong class="text-zinc-200">Barcelona</strong> y soy desarrolladora <strong class="text-zinc-200">Full-Stack y Multiplataforma (DAM / DAW)</strong>. Mi objetivo es crear productos digitales completos: desde el prototipo en Figma hasta el despliegue en servidor y la automatización de sus operaciones internas.
         </p>
 
-        <div class="mt-8 flex flex-wrap gap-4">
-          <a href="#proyectos" class="rounded-xl bg-emerald-500 px-6 py-3 text-sm font-semibold text-zinc-950 hover:bg-emerald-400 transition">
-            Ver proyectos destacados
-          </a>
-          <a href="https://www.linkedin.com/in/nina-mantilla-mendez-df" target="_blank" class="rounded-xl border border-zinc-700 bg-zinc-900 px-6 py-3 text-sm font-semibold text-white hover:border-zinc-500 transition">
-            LinkedIn
-          </a>
-        </div>
-      </section>
-
-      <!-- Proyectos Destacados con Filtro Interactivo en React -->
-      <section id="proyectos" class="py-16 border-t border-zinc-800/80">
-        <h2 class="text-2xl font-bold text-white sm:text-3xl">Proyectos Destacados</h2>
-        <p class="mt-2 text-zinc-400">Filtra por especialidad para explorar mis soluciones de desarrollo e IA.</p>
-
-        <ProjectFilter client:load projects={projects} />
-      </section>
-
-      <!-- Stack Tecnológico -->
-      <section id="stack" class="py-16 border-t border-zinc-800/80">
-        <h2 class="text-2xl font-bold text-white sm:text-3xl">Stack Tecnológico</h2>
-        <div class="mt-8 grid gap-6 sm:grid-cols-3">
-          <div class="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-6">
-            <h3 class="font-semibold text-white mb-3">Desarrollo Web & App</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed">Astro, React, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, PHP, Kotlin, Java, SQL.</p>
+        <div class="space-y-4 pt-2">
+          <div class="rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-4">
+            <h3 class="font-semibold text-white text-sm">🎨 Diseño & Desarrollo Web / Móvil</h3>
+            <p class="mt-1 text-sm text-zinc-400">
+              Transformo prototipos de Figma en webs rápidas y apps nativas Android (Java, Kotlin), aplicando criterios de Marketing Digital, SEO/SEM y analítica (Google Certified) para que cada pantalla tenga un propósito.
+            </p>
           </div>
-          <div class="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-6">
-            <h3 class="font-semibold text-white mb-3">IA & Automatización</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed">n8n, Docker, Vertex AI / Gemini, OpenRouter, Webhooks, APIs REST, Google Cloud Platform.</p>
+
+          <div class="rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-4">
+            <h3 class="font-semibold text-white text-sm">🤖 Agentes de IA & Automatización en n8n</h3>
+            <p class="mt-1 text-sm text-zinc-400">
+              Construyo chatbots, asistentes IA y flujos conectados vía APIs REST y Docker que eliminan cuellos de botella y ahorran horas operativas cada semana.
+            </p>
           </div>
-          <div class="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-6">
-            <h3 class="font-semibold text-white mb-3">Herramientas & Gestión</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed">Git, GitHub, Linux / macOS, Figma, WordPress, Odoo ERP.</p>
+
+          <div class="rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-4">
+            <h3 class="font-semibold text-white text-sm">🛡️ Seguridad & Escalabilidad</h3>
+            <p class="mt-1 text-sm text-zinc-400">
+              Con formación en Ciberseguridad en entornos OT y gestión de bases de datos (MySQL, SQLite, PostgreSQL), desarrollo soluciones estables y listas para crecer.
+            </p>
           </div>
         </div>
-      </section>
+      </div>
 
-    </main>
+      <!-- Columna derecha: Ficha rápida tipo consola -->
+      <aside class="lg:col-span-2 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 font-mono text-xs">
+        <div class="flex items-center gap-2 border-b border-zinc-800 pb-3 mb-4">
+          <span class="h-2.5 w-2.5 rounded-full bg-red-500/80"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-amber-500/80"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-emerald-500/80"></span>
+          <span class="ml-2 text-zinc-500">credentials.log</span>
+        </div>
 
-    <!-- Footer -->
-    <footer class="border-t border-zinc-800/80 py-10 text-center text-sm text-zinc-500">
-      <p>© 2026 Nina Méndez · Construido con Astro, React & Tailwind CSS</p>
-    </footer>
+        <div class="space-y-4 text-zinc-300">
+          <div>
+            <p class="text-emerald-400 mb-1">&gt; UBICACIÓN & DISPONIBILIDAD</p>
+            <p class="text-zinc-400">Barcelona, España · Presencial / Híbrido / Remoto</p>
+          </div>
 
-  </body>
-  </html>
+          <div>
+            <p class="text-emerald-400 mb-1">&gt; FORMACIÓN & CERTIFICACIONES</p>
+            <ul class="space-y-1.5 text-zinc-400">
+              <li>• Grado Superior DAM & DAW (Barcelona)</li>
+              <li>• IA Aplicada & Prompt Engineering (Microsoft / Founderz)</li>
+              <li>• Digital Marketing & E-Commerce (Google)</li>
+              <li>• Ciberseguridad Avanzada OT (Aprendea)</li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="text-emerald-400 mb-1">&gt; IDIOMAS</p>
+            <p class="text-zinc-400 leading-relaxed">
+              Castellano (Nativo) · Catalán (Nativo) · Inglés (Profesional) · Italiano (Intermedio)
+            </p>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- Proyectos Destacados con Filtro Interactivo en React -->
+  <section id="proyectos" class="py-16 border-t border-zinc-800/80">
+    <div class="flex items-center gap-3 mb-4">
+      <span class="font-mono text-sm text-emerald-400">$ ls -la ./projects</span>
+      <span class="h-px flex-1 bg-zinc-800"></span>
+    </div>
+    <h2 class="text-2xl font-bold text-white sm:text-3xl">Proyectos Destacados</h2>
+    <p class="mt-2 text-zinc-400">Filtra por especialidad para explorar mis soluciones de desarrollo, diseño e IA.</p>
+
+    <ProjectFilter client:load projects={projects} />
+  </section>
+
+  <!-- Stack Tecnológico -->
+  <section id="stack" class="py-16 border-t border-zinc-800/80">
+    <div class="flex items-center gap-3 mb-4">
+      <span class="font-mono text-sm text-emerald-400">$ tree ./tech-stack</span>
+      <span class="h-px flex-1 bg-zinc-800"></span>
+    </div>
+    <h2 class="text-2xl font-bold text-white sm:text-3xl">Stack Tecnológico</h2>
+    <div class="mt-8 grid gap-6 sm:grid-cols-3">
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-6">
+        <h3 class="font-semibold text-white mb-3">UI/UX & Web</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Figma, Astro, React, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, WordPress.</p>
+      </div>
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-6">
+        <h3 class="font-semibold text-white mb-3">Automation, IA & Backend</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">n8n, AI Agents, Vertex AI / Gemini, APIs REST, Webhooks, PHP, Docker, Git.</p>
+      </div>
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-6">
+        <h3 class="font-semibold text-white mb-3">Mobile, Data & Security</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Android Studio, Java, Kotlin, MySQL, SQLite, PostgreSQL, Odoo ERP, OT Security.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="py-16 border-t border-zinc-800/80">
+    <div class="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8 md:flex md:items-center md:justify-between gap-6">
+      <div>
+        <span class="font-mono text-xs text-emerald-400">// OPEN TO WORK</span>
+        <h2 class="mt-1 text-2xl font-bold text-white">¿Buscas talento que sume desde el día uno?</h2>
+        <p class="mt-2 text-zinc-400 max-w-xl">
+          Abierta a oportunidades como <strong class="text-zinc-200">Full-Stack Developer</strong>, <strong class="text-zinc-200">Frontend / UI Developer</strong> o <strong class="text-zinc-200">AI Automation Specialist</strong> en Barcelona o remoto.
+        </p>
+      </div>
+      <div class="mt-6 md:mt-0 flex flex-wrap gap-3 shrink-0">
+        <a href="mailto:ninamendez.dev@gmail.com" class="rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-zinc-950 hover:bg-emerald-400 transition">
+          ninamendez.dev@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/nina-mantilla-mendez-df" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-zinc-700 bg-zinc-950 px-5 py-3 text-sm font-semibold text-white hover:border-zinc-500 transition">
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
