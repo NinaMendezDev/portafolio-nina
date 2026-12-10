@@ -2,6 +2,25 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { projects } from '../data/projects';
 import ProjectFilter from '../components/ProjectFilter';
+import CopyEmailButton from '../components/CopyEmailButton';
+
+const valuePropositions = [
+  {
+    area: "Automatización Empresarial & IA",
+    tech: ["n8n", "AI Agents", "Chatbots", "APIs REST", "Docker"],
+    impact: "Elimino tareas repetitivas conectando herramientas, CRMs y asistentes IA operativos 24/7.",
+  },
+  {
+    area: "Diseño UI/UX & Desarrollo Web",
+    tech: ["Figma", "HTML5", "CSS3", "JavaScript", "WordPress"],
+    impact: "Interfaces claras, rápidas y pensadas para conversión con criterio SEO/SEM y analítica.",
+  },
+  {
+    area: "Apps Multiplataforma & Backend",
+    tech: ["Java", "Kotlin", "Android Studio", "PHP", "MySQL", "SQLite"],
+    impact: "Desarrollo de aplicaciones móviles nativas, lógica de servidor y gestión segura de datos.",
+  },
+];
 ---
 
 <BaseLayout title="Nina Méndez | Full-Stack Developer · AI Agents & UI/UX">
@@ -36,7 +55,35 @@ import ProjectFilter from '../components/ProjectFilter';
     </div>
   </section>
 
-  <!-- Sobre mí (Estilo Terminal + Propuesta de Valor) -->
+  <!-- Propuesta de Valor (./value-proposition) -->
+  <section class="py-16 border-t border-zinc-800/80">
+    <div class="flex items-center gap-3 mb-4">
+      <span class="font-mono text-sm text-emerald-400">$ ls -la ./value-proposition</span>
+      <span class="h-px flex-1 bg-zinc-800"></span>
+    </div>
+    <h2 class="text-2xl font-bold text-white sm:text-3xl">Impacto directo en tu equipo</h2>
+    <p class="mt-2 text-zinc-400">Lo que aporto combinando desarrollo, diseño y automatización inteligente.</p>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      {valuePropositions.map((item) => (
+        <div class="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 hover:border-emerald-500/40 transition">
+          <div>
+            <h3 class="text-lg font-semibold text-white">{item.area}</h3>
+            <p class="mt-3 text-sm text-zinc-400 leading-relaxed">{item.impact}</p>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-1.5">
+            {item.tech.map((t) => (
+              <span class="rounded bg-zinc-800/90 px-2 py-0.5 text-xs font-mono text-emerald-300">
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Sobre mí (Estilo Terminal + Credenciales) -->
   <section id="sobre-mi" class="py-16 border-t border-zinc-800/80">
     <div class="flex items-center gap-3 mb-6">
       <span class="font-mono text-sm text-emerald-400">$ cat about.md</span>
@@ -44,8 +91,6 @@ import ProjectFilter from '../components/ProjectFilter';
     </div>
 
     <div class="grid gap-8 lg:grid-cols-5 items-start">
-      
-      <!-- Columna izquierda: Historia y 3 pilares -->
       <div class="lg:col-span-3 space-y-5 text-zinc-400 leading-relaxed">
         <h2 class="text-2xl font-bold text-white sm:text-3xl">
           Tres perfiles en uno: <span class="text-emerald-400">diseño, código e inteligencia artificial</span>.
@@ -79,7 +124,6 @@ import ProjectFilter from '../components/ProjectFilter';
         </div>
       </div>
 
-      <!-- Columna derecha: Ficha rápida tipo consola -->
       <aside class="lg:col-span-2 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 font-mono text-xs">
         <div class="flex items-center gap-2 border-b border-zinc-800 pb-3 mb-4">
           <span class="h-2.5 w-2.5 rounded-full bg-red-500/80"></span>
@@ -112,7 +156,6 @@ import ProjectFilter from '../components/ProjectFilter';
           </div>
         </div>
       </aside>
-
     </div>
   </section>
 
@@ -162,9 +205,7 @@ import ProjectFilter from '../components/ProjectFilter';
         </p>
       </div>
       <div class="mt-6 md:mt-0 flex flex-wrap gap-3 shrink-0">
-        <a href="mailto:ninamendez.dev@gmail.com" class="rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-zinc-950 hover:bg-emerald-400 transition">
-          ninamendez.dev@gmail.com
-        </a>
+        <CopyEmailButton client:load email="ninamendez.dev@gmail.com" />
         <a href="https://www.linkedin.com/in/nina-mantilla-mendez-df" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-zinc-700 bg-zinc-950 px-5 py-3 text-sm font-semibold text-white hover:border-zinc-500 transition">
           LinkedIn
         </a>
