@@ -1,29 +1,7 @@
 ---
 import '../styles/global.css';
-
-const proyectos = [
-  {
-    titulo: "Agente IA & Chatbot Multicanal en WhatsApp",
-    categoria: "IA & Automatización",
-    descripcion: "Flujo inteligente en n8n con Gemini, memoria en Redis, transcripción de audio con Whisper, voz con ElevenLabs y agendamiento automático en Google Calendar y Sheets.",
-    tecnologias: ["n8n", "Gemini AI", "Redis", "Google Cloud", "APIs REST"],
-    github: "https://github.com/NinaMendezDev",
-  },
-  {
-    titulo: "Pipeline de Lead Nurturing & Sincronización CRM",
-    categoria: "Automatización Empresarial",
-    descripcion: "Sistema automatizado de secuencias de correo a 30 días, deduplicación inteligente de miles de registros y control de estados sin sobrescritura de datos.",
-    tecnologias: ["n8n", "Webhooks", "Google Sheets API", "JavaScript"],
-    github: "https://github.com/NinaMendezDev",
-  },
-  {
-    titulo: "Aplicación Multiplataforma / Gestión",
-    categoria: "Desarrollo Full-Stack",
-    descripcion: "Proyecto de desarrollo multiplataforma y web con arquitectura limpia, gestión de bases de datos relacionales e interfaz responsiva.",
-    tecnologias: ["Kotlin", "Java", "TypeScript", "SQL", "Astro"],
-    github: "https://github.com/NinaMendezDev",
-  }
-];
+import { projects } from '../data/projects';
+import ProjectFilter from '../components/ProjectFilter';
 ---
 
 <html lang="es" class="scroll-smooth">
@@ -78,35 +56,12 @@ const proyectos = [
         </div>
       </section>
 
-      <!-- Proyectos Destacados -->
+      <!-- Proyectos Destacados con Filtro Interactivo en React -->
       <section id="proyectos" class="py-16 border-t border-zinc-800/80">
         <h2 class="text-2xl font-bold text-white sm:text-3xl">Proyectos Destacados</h2>
-        <p class="mt-2 text-zinc-400">Casos reales combinando desarrollo de software, integración de APIs e IA.</p>
+        <p class="mt-2 text-zinc-400">Filtra por especialidad para explorar mis soluciones de desarrollo e IA.</p>
 
-        <div class="mt-10 grid gap-6 md:grid-cols-3">
-          {proyectos.map((proyecto) => (
-            <article class="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 hover:border-emerald-500/50 transition">
-              <div>
-                <span class="text-xs font-mono font-medium text-emerald-400">{proyecto.categoria}</span>
-                <h3 class="mt-2 text-lg font-semibold text-white">{proyecto.titulo}</h3>
-                <p class="mt-3 text-sm text-zinc-400 leading-relaxed">{proyecto.descripcion}</p>
-              </div>
-
-              <div class="mt-6">
-                <div class="flex flex-wrap gap-2 mb-4">
-                  {proyecto.tecnologias.map((tech) => (
-                    <span class="rounded-md bg-zinc-800 px-2.5 py-1 text-xs font-mono text-zinc-300">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                <a href={proyecto.github} target="_blank" class="inline-flex items-center text-sm font-medium text-emerald-400 hover:text-emerald-300">
-                  Ver en GitHub →
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
+        <ProjectFilter client:load projects={projects} />
       </section>
 
       <!-- Stack Tecnológico -->
@@ -136,4 +91,4 @@ const proyectos = [
     </footer>
 
   </body>
-</html>
+  </html>
